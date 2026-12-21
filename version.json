@@ -1,0 +1,22 @@
+{
+  "registro": "https://script.google.com/macros/s/AKfycbzwxexeEwjijtA0-wpivqO8pKPHjolz6rOvO2rnj0wBPWkpf36-6Buo2x0Od-2_Q4Eg0g/exec",
+  "mudanza": "",
+  "familia": {
+    "numero": 110,
+    "nombre": "1.1",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1/OsitoTVFamilia-1.1.apk",
+    "sha256": "a87fc5d6b824f966af8b7b845f1130cd4bdc5837f313e6003ca177a3d11fa6b8",
+    "cambios": [
+      "Primera versión de Osito TV Familia"
+    ]
+  },
+  "prueba": {
+    "numero": 111,
+    "nombre": "1.1.1",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1.1/OsitoTVFamilia-1.1.1.apk",
+    "sha256": "8aaea63413011c8a7d98a8335650c77f6ea2ca8806887051439c66935c725076",
+    "cambios": [
+      "Prueba del actualizador: no cambia nada más"
+    ]
+  }
+}
