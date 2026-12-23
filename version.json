@@ -13,14 +13,14 @@
     ]
   },
   "prueba": {
-    "numero": 112,
-    "nombre": "1.1.2",
-    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1.2/OsitoTVFamilia-1.1.2.apk",
-    "sha256": "63094f08c366d02fbe07ae196d5ff00c06760c7eeaffbaf73063216d0a910cbb",
+    "numero": 113,
+    "nombre": "1.1.3",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1.3/OsitoTVFamilia-1.1.3.apk",
+    "sha256": "62c862238ec400807588f95eeadb5f3bb550197fd0b93d8c4d35cf84259c4852",
     "cambios": [
-      "El menú responde siempre al volver de otra app",
-      "Actualizar es más simple: después de dar el permiso, sigue sola",
-      "Preparada para Android 14"
+      "Mensajes más claros cuando un canal carga o se corta",
+      "Los canales que se cortan seguido juntan más video antes de seguir",
+      "Si un canal está muy lento, ofrece pasar a otro"
     ]
   }
 }
