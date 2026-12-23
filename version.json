@@ -13,14 +13,15 @@
     ]
   },
   "prueba": {
-    "numero": 113,
-    "nombre": "1.1.3",
-    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1.3/OsitoTVFamilia-1.1.3.apk",
-    "sha256": "62c862238ec400807588f95eeadb5f3bb550197fd0b93d8c4d35cf84259c4852",
+    "numero": 114,
+    "nombre": "1.1.4",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1.4/OsitoTVFamilia-1.1.4.apk",
+    "sha256": "f73e417a297570effe97569559cdc6b57453387db13c9b9f042e2c4ec005da69",
     "cambios": [
-      "Mensajes más claros cuando un canal carga o se corta",
-      "Los canales que se cortan seguido juntan más video antes de seguir",
-      "Si un canal está muy lento, ofrece pasar a otro"
+      "Los canales tienen número, y se pueden buscar por número",
+      "La hora aparece al cambiar de canal",
+      "Zona horaria en Ajustes",
+      "Trae las mejoras de la 1.1.3 para los cortes"
     ]
   }
 }
