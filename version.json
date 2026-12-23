@@ -13,15 +13,16 @@
     ]
   },
   "prueba": {
-    "numero": 114,
-    "nombre": "1.1.4",
-    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.1.4/OsitoTVFamilia-1.1.4.apk",
-    "sha256": "f73e417a297570effe97569559cdc6b57453387db13c9b9f042e2c4ec005da69",
+    "numero": 120,
+    "nombre": "1.2",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2/OsitoTVFamilia-1.2.apk",
+    "sha256": "849bf37bf30e184e9531aca98478c45d703f019e64fd8530961405e3871f5896",
     "cambios": [
-      "Los canales tienen número, y se pueden buscar por número",
-      "La hora aparece al cambiar de canal",
-      "Zona horaria en Ajustes",
-      "Trae las mejoras de la 1.1.3 para los cortes"
+      "Guía: qué están dando ahora y qué sigue",
+      "Nuevo en el menú: Ahora en la tele, con filtro por género",
+      "Informar un problema desde las opciones del canal",
+      "Las listas avisan cuando hay más canales abajo",
+      "Telefe muestra la señal de Argentina"
     ]
   }
 }
