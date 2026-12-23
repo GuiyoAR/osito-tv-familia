@@ -50,8 +50,50 @@ def abrir(fuente):
     return io.BytesIO(datos)
 
 
-def leer(fuente, porid, pornombre, desde, hasta, guia):
-    destino, n = {}, 0
+HEX = re.compile(r"[0-9a-f]{24}")
+# Canales cuya señal no coincide con ninguna guía publicada: mejor sin guía que con una equivocada.
+SIN_GUIA = {"TelefeInternacional.ar"}
+
+
+def leer(fuente, canales, desde, hasta, guia, calidad):
+    """Empareja cada canal de la guía con uno nuestro: 3 = código de Pluto, 2 = mismo id, 1 = nombre único."""
+    porid = {c["id"]: c["id"] for c in canales}
+    porhex = {}
+    for c in canales:
+        for s in c.get("s", []):
+            m = re.search(r"plu-([0-9a-f]{24})", s["u"])
+            if m:
+                porhex[m.group(1)] = c["id"]
+    pluto = set(porhex.values())
+    nuestros = {}
+    for c in canales:
+        for f in formas(c["n"]):
+            nuestros.setdefault(f, set()).add(c["id"])
+    entradas, destino, listo, n = [], {}, False, 0
+
+    def resolver():
+        vistos = {}
+        for xid, nombres, hexes in entradas:
+            for f in {f for d in nombres for f in formas(d)}:
+                vistos.setdefault(f, set()).add(xid)
+        for xid, nombres, hexes in entradas:
+            cid, q = None, 0
+            for h in hexes:
+                if h in porhex:
+                    cid, q = porhex[h], 3
+                    break
+            if not cid and xid.split("@")[0] in porid:
+                cid, q = porid[xid.split("@")[0]], 2
+            if not cid:
+                for f in {f for d in nombres for f in formas(d)}:
+                    ids = nuestros.get(f, set())
+                    # el nombre tiene que ser único de los dos lados, y Pluto solo se acepta por código
+                    if len(ids) == 1 and len(vistos[f]) == 1 and next(iter(ids)) not in pluto:
+                        cid, q = next(iter(ids)), 1
+                        break
+            if cid and cid not in SIN_GUIA:
+                destino[xid] = (cid, q)
+
     lector = ET.iterparse(abrir(fuente), events=("start", "end"))
     _, raiz = next(lector)
     for ev, el in lector:
@@ -59,18 +101,16 @@ def leer(fuente, porid, pornombre, desde, hasta, guia):
             continue
         if el.tag == "channel":
             xid = el.get("id", "")
-            cid = porid.get(xid.split("@")[0])
-            if not cid:
-                for d in el.findall("display-name"):
-                    cid = next((pornombre[f] for f in formas(d.text) if f in pornombre), None)
-                    if cid:
-                        break
-            if cid:
-                destino[xid] = cid
+            nombres = [d.text or "" for d in el.findall("display-name")]
+            textos = xid.lower() + " " + " ".join((i.get("src") or "").lower() for i in el.findall("icon"))
+            entradas.append((xid, nombres, set(HEX.findall(textos))))
         elif el.tag == "programme":
-            xid = el.get("channel", "")
-            cid = destino.get(xid) or porid.get(xid.split("@")[0])
-            if cid:
+            if not listo:
+                resolver()
+                listo = True
+            par = destino.get(el.get("channel", ""))
+            if par:
+                cid, q = par
                 try:
                     a, z = hora(el.get("start")), hora(el.get("stop")) if el.get("stop") else None
                 except ValueError:
@@ -83,6 +123,7 @@ def leer(fuente, porid, pornombre, desde, hasta, guia):
                         if len(sin) > SINOPSIS:
                             sin = sin[:SINOPSIS - 1].rsplit(" ", 1)[0] + "…"
                         guia.setdefault(cid, {}).setdefault(fuente, []).append([a, z, titulo, gen, sin])
+                        calidad[(cid, fuente)] = max(q, calidad.get((cid, fuente), 0))
                         n += 1
         else:
             continue
@@ -94,23 +135,19 @@ def main():
     canales_json, salida = sys.argv[1], sys.argv[2]
     fuentes = sys.argv[3:] or FUENTES
     canales = json.load(open(canales_json, encoding="utf-8"))["canales"]
-    porid = {c["id"]: c["id"] for c in canales}
-    pornombre = {}
-    for c in canales:
-        for f in formas(c["n"]):
-            pornombre.setdefault(f, c["id"])
     ahora = int(time.time())
     desde, hasta = ahora - ANTES, ahora + DESPUES
-    guia = {}
+    guia, calidad = {}, {}
     for f in fuentes:
         try:
-            print(f"{f}: {leer(f, porid, pornombre, desde, hasta, guia)} programas", flush=True)
+            print(f"{f}: {leer(f, canales, desde, hasta, guia, calidad)} programas", flush=True)
         except Exception as e:  # una fuente caída no frena las otras
             print(f"{f}: no se pudo leer ({e})", flush=True)
     final = {}
     for cid, porfuente in guia.items():
-        # de cada canal se usa la primera fuente de la lista que lo tenga, para no mezclar grillas
-        progs = next(porfuente[f] for f in fuentes if f in porfuente)
+        # de cada canal se usa la fuente con el emparejamiento más seguro; si empatan, la primera de la lista
+        mejor = max((f for f in fuentes if f in porfuente), key=lambda f: (calidad[(cid, f)], -fuentes.index(f)))
+        progs = porfuente[mejor]
         vistos, lista = set(), []
         for p in sorted(progs):
             if p[0] not in vistos:
