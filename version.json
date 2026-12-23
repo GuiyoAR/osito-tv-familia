@@ -15,15 +15,14 @@
     ]
   },
   "prueba": {
-    "numero": 121,
-    "nombre": "1.2.1",
-    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2.1/OsitoTVFamilia-1.2.1.apk",
-    "sha256": "c60a7b942d67092a03fd8ca013dd6dc29aaea43f10ba3a8339129f1a34100869",
+    "numero": 122,
+    "nombre": "1.2.2",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2.2/OsitoTVFamilia-1.2.2.apk",
+    "sha256": "bacfc58227b343f8da4919e40de2fc2d46d8c4364fa35d2bf8a75638c0964281",
     "cambios": [
-      "Nueva pantalla Guía: ahora y a continuación, por categoría",
-      "Avisos de programas con la app abierta",
-      "El canal que estás viendo muestra qué están pasando",
-      "Barra de desplazamiento más visible"
+      "Apagado automático nuevo: 30 minutos, 1, 2 o 4 horas sin tocar el control",
+      "Avisa 30 segundos antes, con el botón CONTINUAR",
+      "Un equipo nuevo se puede usar 24 horas mientras Guille lo habilita"
     ]
   }
 }
