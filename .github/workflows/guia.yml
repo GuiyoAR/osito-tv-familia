@@ -2,7 +2,7 @@ name: Guía del día
 
 on:
   schedule:
-    - cron: "17 7 * * *"   # 04:17 de Argentina
+    - cron: "17 1,7,13,19 * * *"   # 22:17, 04:17, 10:17 y 16:17 de Argentina
   workflow_dispatch:       # botón "Run workflow" para correrla a mano
 
 permissions:
