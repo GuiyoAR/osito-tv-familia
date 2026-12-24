@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma guia.json para Osito TV: baja guías XMLTV públicas, las cruza con canales.json
+"""Arma guia.json para TV Familia (antes Osito TV Familia): baja guías XMLTV públicas, las cruza con canales.json
 y guarda lo que pasa desde hace 3 horas hasta dentro de 27, en un archivo chico.
 
     python3 tools/guia.py canales.json guia.json [fuente ...]
@@ -13,7 +13,10 @@ from datetime import datetime
 FUENTES = [
     "https://dearbulut.github.io/iptv/epg/guide.xml.gz",
     "https://i.mjh.nz/PlutoTV/all.xml.gz",
+    "https://www.free-epg.de/api/epg/cl.xml.gz",
 ]
+# De estas fuentes se usan solo los canales controlados a mano, con su id allá y el nuestro. El resto no es confiable.
+SOLO = {"https://www.free-epg.de/api/epg/cl.xml.gz": {"TelefeInternacional.cl": "TelefeInternacional.ar"}}
 ANTES, DESPUES = 3 * 3600, 27 * 3600
 SINOPSIS = 240
 UA = "OsitoTV-guia/1.0 (+https://github.com/GuiyoAR/osito-tv-familia)"
@@ -52,7 +55,12 @@ def abrir(fuente):
 
 HEX = re.compile(r"[0-9a-f]{24}")
 # Canales cuya señal no coincide con ninguna guía publicada: mejor sin guía que con una equivocada.
-SIN_GUIA = {"TelefeInternacional.ar"}
+SIN_GUIA = {"NeoxTV.ar", "Canal7TV.ar", "NorteTV.ar", "VIVETV.ar",
+            # Deportes con versiones por país: el nombre coincide, pero no la programación.
+            "RedBullTV.at", "FIFAPlus.uk", "ITVDeportes.mx", "beINSPORTSXTRAenEspanol.us", "TurfMovil.cl", "MonterricoTV.pe",
+            "NauticalChannel.it", "HorseTV.it", "Unbeaten.us", "BilliardsPlus.tv"}
+# Canales que se emparejan solo por SOLO: en las otras fuentes hay uno parecido con otra programación.
+A_MANO = {cid for m in SOLO.values() for cid in m.values()}
 
 
 def leer(fuente, canales, desde, hasta, guia, calidad):
@@ -70,8 +78,12 @@ def leer(fuente, canales, desde, hasta, guia, calidad):
         for f in formas(c["n"]):
             nuestros.setdefault(f, set()).add(c["id"])
     entradas, destino, listo, n = [], {}, False, 0
+    solo = SOLO.get(fuente)
 
     def resolver():
+        if solo is not None:
+            destino.update({xid: (solo[xid], 3) for xid, _, _ in entradas if solo.get(xid) in porid})
+            return
         vistos = {}
         for xid, nombres, hexes in entradas:
             for f in {f for d in nombres for f in formas(d)}:
@@ -91,7 +103,7 @@ def leer(fuente, canales, desde, hasta, guia, calidad):
                     if len(ids) == 1 and len(vistos[f]) == 1 and next(iter(ids)) not in pluto:
                         cid, q = next(iter(ids)), 1
                         break
-            if cid and cid not in SIN_GUIA:
+            if cid and cid not in SIN_GUIA and cid not in A_MANO:
                 destino[xid] = (cid, q)
 
     lector = ET.iterparse(abrir(fuente), events=("start", "end"))
