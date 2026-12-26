@@ -15,16 +15,27 @@
     ]
   },
   "prueba": {
-    "numero": 123,
-    "nombre": "1.2.3",
-    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2.3/OsitoTVFamilia-1.2.3.apk",
-    "sha256": "f6387cd7ae404305d4ffa418af3563e104c9f6d556ddf4dd6c97729999841091",
+    "numero": 124,
+    "nombre": "1.2.4",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2.4/OsitoTVFamilia-1.2.4.apk",
+    "sha256": "2c0352cfcb0e092c1ca5f13162bcebf70ddb8a70c758552bfbb66ac44b1e0157",
     "cambios": [
-      "Osito TV Familia ahora se llama TV Familia y tiene ícono nuevo. Es la misma app de siempre: el nombre Osito TV lo guardamos para otro proyecto",
-      "Al terminar, abrila desde el ícono nuevo: una tele con rayas de colores, fondo fucsia",
-      "Categoría Deportes, con 15 canales nuevos",
-      "Favoritos con estrella, y los Ajustes a la vista en el menú",
-      "Avisa cuando un canal lleva días sin señal"
+      "Buscador de programas en la Guía, y filtro por género en Películas y Series",
+      "Últimos canales vistos, y podés cambiarles el nombre o la categoría a los canales",
+      "Programá un canal para que cambie solo a la hora que quieras",
+      "PIN para bloquear canales (en modo prueba: 1234)",
+      "Letra grande e idioma inglés, en Ajustes",
+      "Copiá tus favoritos y ajustes a otra tele con un código",
+      "Audio y subtítulos, en los canales que traen más de una opción"
+    ],
+    "changes": [
+      "Search for shows in the Guide, and filter Movies and Series by genre",
+      "Recently watched channels, and you can rename channels or move them to another category",
+      "Schedule a channel and it switches by itself on time",
+      "PIN to lock channels (test mode: 1234)",
+      "Large text and English, in Settings",
+      "Copy your favorites and settings to another TV with a code",
+      "Audio and subtitles, on channels that offer more than one option"
     ]
   }
 }
