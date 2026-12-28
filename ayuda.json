@@ -1,5 +1,5 @@
 {
- "v": 1,
+ "v": 2,
  "textos": [
   {
    "titulo": "¿Qué hace la app cuando un canal se corta?",
@@ -111,14 +111,6 @@
    "en": {
     "titulo": "How do I update the app?",
     "texto": "When there is a new version, the app tells you when you open it. If you choose Continue, nothing happens: a dot stays on Settings and you can install it whenever you want from Check for updates."
-   }
-  },
-  {
-   "titulo": "¿Qué datos míos recibe Guille?",
-   "texto": "Tu nombre, el modelo del equipo, la versión de la app, qué días la usás y cuánto tiempo. Si informás un problema, también el canal y el programa de ese aviso. Lo que mirás no se registra.",
-   "en": {
-    "titulo": "What data about me does Guille receive?",
-    "texto": "Your name, the device model, the app version, which days you use it and for how long. If you report a problem, also the channel and the program in that report. What you watch is not recorded."
    }
   }
  ]
