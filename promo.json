@@ -1,0 +1,14 @@
+{
+ "v": 1,
+ "textos": [
+  {
+   "titulo": "Promoción de prueba",
+   "texto": "Este es un ejemplo para ver cómo queda.\nNo es una oferta real.",
+   "enlace": "https://ositoapp.tv",
+   "en": {
+    "titulo": "Test promotion",
+    "texto": "This is an example to see how it looks.\nIt is not a real offer."
+   }
+  }
+ ]
+}

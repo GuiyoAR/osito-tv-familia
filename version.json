@@ -26,27 +26,25 @@
     ]
   },
   "prueba": {
-    "numero": 124,
-    "nombre": "1.2.4",
-    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2.4/OsitoTVFamilia-1.2.4.apk",
-    "sha256": "2c0352cfcb0e092c1ca5f13162bcebf70ddb8a70c758552bfbb66ac44b1e0157",
+    "numero": 125,
+    "nombre": "1.2.5",
+    "apk": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/v1.2.5/OsitoTVFamilia-1.2.5.apk",
+    "sha256": "752b914ef5f9b2733bce376896c975ea27a1a01c1cbe460d1c754d62214856be",
     "cambios": [
-      "Buscador de programas en la Guía, y filtro por género en Películas y Series",
-      "Últimos canales vistos, y podés cambiarles el nombre o la categoría a los canales",
-      "Programá un canal para que cambie solo a la hora que quieras",
-      "PIN para bloquear canales (en modo prueba: 1234)",
-      "Letra grande e idioma inglés, en Ajustes",
-      "Copiá tus favoritos y ajustes a otra tele con un código",
-      "Audio y subtítulos, en los canales que traen más de una opción"
+      "Apagado programado: elegí la hora y la app se cierra sola, o apaga el equipo si lo permite",
+      "Ayuda con preguntas frecuentes, en Ajustes",
+      "Dibujitos en los canales con subtítulos (CC) y con más de un idioma",
+      "Fecha y hora en el menú, y las ayudas del control dibujadas como teclas",
+      "Logo de TV Familia al abrir, hasta que aparece la imagen",
+      "Guille recibe qué días se usa la app y cuánto tiempo, para estadísticas. Qué canales mirás no se registra"
     ],
     "changes": [
-      "Search for shows in the Guide, and filter Movies and Series by genre",
-      "Recently watched channels, and you can rename channels or move them to another category",
-      "Schedule a channel and it switches by itself on time",
-      "PIN to lock channels (test mode: 1234)",
-      "Large text and English, in Settings",
-      "Copy your favorites and settings to another TV with a code",
-      "Audio and subtitles, on channels that offer more than one option"
+      "Scheduled turn-off: pick a time and the app closes by itself, or turns the device off if it allows it",
+      "Help with frequently asked questions, in Settings",
+      "Icons on channels with subtitles (CC) and with more than one language",
+      "Date and time in the menu, and remote control hints drawn as keys",
+      "TV Familia logo on opening, until the picture shows up",
+      "Guille receives which days the app is used and for how long, for statistics. The channels you watch are not recorded"
     ]
   }
 }
