@@ -1,0 +1,30 @@
+{
+  "prueba": {
+    "numero": 2,
+    "nombre": "1.2.7-pc1",
+    "zip": "https://github.com/GuiyoAR/osito-tv-familia/releases/download/windows-1.2.7-pc1/TVFamilia-Windows-1.2.7-pc1.zip",
+    "sha256": "1d074686be552c072f20f8a3820a8fe8da20e763fffca2595735e88dda5ffc72",
+    "cambios": [
+      "Menús con más color, y Ajustes ordenados en siete grupos",
+      "Buscador de programas en la Guía (Ctrl + F), y filtro por género en Películas y Series",
+      "Programá un canal para que cambie solo a la hora que quieras",
+      "Apagado programado, a la hora que elijas",
+      "Últimos canales vistos, y podés cambiarles el nombre o la categoría a los canales",
+      "PIN para bloquear canales (en modo prueba: 1234)",
+      "Letra grande e idiomas, en Ajustes",
+      "Audio y subtítulos, en los canales que traen más de una opción",
+      "Copiá tus favoritos y ajustes a otra tele o PC con un código"
+    ],
+    "changes": [
+      "More colorful menus, and Settings arranged in seven groups",
+      "Search for shows in the Guide (Ctrl + F), and filter Movies and Series by genre",
+      "Schedule a channel and it switches by itself on time",
+      "Scheduled turn-off, at the time you choose",
+      "Recently watched channels, and you can rename channels or move them to another category",
+      "PIN to lock channels (test mode: 1234)",
+      "Large text and languages, in Settings",
+      "Audio and subtitles, on channels that offer more than one option",
+      "Copy your favorites and settings to another TV or PC with a code"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+ "v": 1,
+ "minutos": 5,
+ "base": "https://pub-40284fed0fcb4ea58078a41378a3f753.r2.dev/",
+ "canales": [
+  {
+   "num": 1,
+   "nombre": "Canal Osito",
+   "categorias": [
+    "Variados",
+    "Infantiles"
+   ],
+   "dan": "Osito TV",
+   "archivo": "1 - Canal Osito.mp4",
+   "logo": "demo/1.png",
+   "credito": "Osito TV",
+   "creditoLargo": "Canal Osito: Osito TV. Risas: \"Child Laughing\", de OBXJohn (freesound.org/people/OBXJohn/sounds/242932), CC BY, modificado."
+  },
+  {
+   "num": 2,
+   "nombre": "Argentina",
+   "categorias": [
+    "Variados"
+   ],
+   "dan": "Videos de Pexels",
+   "archivo": "2 - Argentina.mp4",
+   "logo": "demo/2.jpg",
+   "credito": "Videos: Sergey Guk y otros / Pexels · Edición y música: Osito TV",
+   "creditoLargo": "Argentina: videos de Sergey Guk, Juan Manuel Ferraro, Aaron Hairston, Agustin Devani, Florian Delée y Jovana De Obaldia (Pexels). Edición y música: Osito TV."
+  },
+  {
+   "num": 3,
+   "nombre": "Cine Animado",
+   "categorias": [
+    "Variados",
+    "Películas",
+    "Infantiles"
+   ],
+   "dan": "Big Buck Bunny · Blender Foundation",
+   "archivo": "3 - Cine Animado - Big Buck Bunny.mp4",
+   "logo": "demo/3.jpg",
+   "credito": "Big Buck Bunny, (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org, CC BY 3.0"
+  },
+  {
+   "num": 4,
+   "nombre": "Fondo del Mar",
+   "categorias": [
+    "Variados"
+   ],
+   "dan": "O. Dugornay · Ifremer",
+   "archivo": "4 - Fondo del Mar.mp4",
+   "logo": "demo/4.jpg",
+   "credito": "Olivier Dugornay (2022) · Ifremer · image.ifremer.fr/data/00804/91604 · CC BY 4.0 · Adaptado"
+  },
+  {
+   "num": 5,
+   "nombre": "Aventura Espacial",
+   "categorias": [
+    "Variados",
+    "Películas"
+   ],
+   "dan": "Singularity · Blender",
+   "archivo": "5 - Aventura Espacial - Singularity.mp4",
+   "logo": "demo/5.jpg",
+   "credito": "\"Singularity\" · (CC) Blender Foundation · studio.blender.org · CC BY-SA · Adaptado"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "v": 1,
+ "textos": [
+  {
+   "titulo": "¿Qué hace la app cuando un canal se corta?",
+   "texto": "Los canales llegan por internet, y a veces la señal falla en el origen. No es tu PC ni la app.\n\n1. Junta reserva. Guarda unos segundos de video por adelantado, como un tanque de agua. Si la señal se corta un momento, seguís viendo sin darte cuenta.\n2. Aprende. Si un canal se corta seguido, junta más reserva. Por eso puede tardar unos segundos más en arrancar.\n3. Insiste. Si se corta del todo, vuelve a intentar y prueba otra señal del mismo canal, si la hay.\n4. Te avisa. Si se sigue cortando, podés elegir \"Seguir esperando\" u \"Otro canal\".\n5. Pasa al siguiente. Si no hay forma de verlo, salta al próximo canal para no dejarte con la pantalla vacía. Más tarde podés volver a probar.\n\n¿Se cortan todos los canales? Entonces puede ser tu internet: revisá el wifi o acercá la PC al router.",
+   "en": {
+    "titulo": "What does the app do when a channel stops?",
+    "texto": "Channels arrive over the internet, and sometimes the signal fails at the source. It's not your PC or the app.\n\n1. It keeps a reserve. It stores a few seconds of video ahead, like a water tank. If the signal drops for a moment, you keep watching without noticing.\n2. It learns. If a channel stops often, it keeps a bigger reserve. That's why it may take a few more seconds to start.\n3. It insists. If it stops completely, it tries again and uses another signal of the same channel, if there is one.\n4. It tells you. If it keeps stopping, you can choose \"Keep waiting\" or \"Another channel\".\n5. It moves on. If there is no way to watch it, it jumps to the next channel so you don't stare at an empty screen. You can try again later.\n\nDo all the channels stop? Then it may be your internet: check the wifi or move the PC closer to the router."
+   }
+  },
+  {
+   "titulo": "¿Por qué saltó solo a otro canal?",
+   "texto": "El canal que elegiste no tenía señal en ese momento. La app probó todas sus direcciones y, como ninguna anduvo, pasó al siguiente. No se borró nada: más tarde podés volver a ponerlo.",
+   "en": {
+    "titulo": "Why did it jump to another channel?",
+    "texto": "The channel you chose had no signal at that moment. The app tried all its addresses and, since none worked, moved on to the next one. Nothing was deleted: you can try it again later."
+   }
+  },
+  {
+   "titulo": "¿Por qué desapareció un canal?",
+   "texto": "Si un canal pasa 10 días seguidos sin señal, la app lo esconde. Sigue revisándolo todos los días y, cuando vuelve, aparece solo. Para ver cuáles son: Ajustes, Canales, Ocultos por falta de señal.",
+   "en": {
+    "titulo": "Why did a channel disappear?",
+    "texto": "If a channel has no signal for 10 days in a row, the app hides it. It keeps checking it every day and, when it comes back, it reappears on its own. To see which ones: Settings, Channels, Hidden for lack of signal."
+   }
+  },
+  {
+   "titulo": "¿Qué significan los dibujitos al lado del nombre?",
+   "texto": "Estrella: es uno de tus favoritos.\nCandado: pide PIN para verlo.\nCC: trae subtítulos.\nGlobo: trae más de un idioma de audio.\n\nCC y el globo aparecen cuando la app los descubre, al ver el canal o en la revisión de cada día. Al principio puede que falten algunos.",
+   "en": {
+    "titulo": "What do the little icons next to the name mean?",
+    "texto": "Star: it is one of your favorites.\nPadlock: it asks for a PIN.\nCC: it has subtitles.\nGlobe: it has more than one audio language.\n\nCC and the globe appear once the app finds out, when you watch the channel or during the daily check. At first some may be missing."
+   }
+  },
+  {
+   "titulo": "¿Cómo pongo subtítulos o cambio el idioma del audio?",
+   "texto": "Mientras ves el canal, hacé clic derecho sobre la imagen (o dejá apretado Enter) y elegí Subtítulos o Audio. Si no aparecen, ese canal no los trae. La app recuerda lo que elegiste en cada canal.",
+   "en": {
+    "titulo": "How do I turn on subtitles or change the audio language?",
+    "texto": "While watching the channel, right-click the picture (or hold Enter) and choose Subtitles or Audio. If they don't appear, that channel doesn't have them. The app remembers your choice for each channel."
+   }
+  },
+  {
+   "titulo": "¿Cómo agrego o saco un favorito?",
+   "texto": "Hacé clic derecho sobre el canal (o dejá apretado Enter) y elegí Agregar a favoritos. Para sacarlo, hacé lo mismo y elegí Quitar de favoritos. Los encontrás juntos en el menú, en Favoritos.",
+   "en": {
+    "titulo": "How do I add or remove a favorite?",
+    "texto": "Right-click the channel (or hold Enter) and choose Add to favorites. To remove it, do the same and choose Remove from favorites. They are all together in the menu, under Favorites."
+   }
+  },
+  {
+   "titulo": "¿Cómo bloqueo un canal con PIN?",
+   "texto": "Hacé clic derecho sobre el canal (o dejá apretado Enter) y elegí Bloquear con PIN. El zapping lo saltea y para verlo hay que escribir el PIN. Para desbloquearlo, hacé lo mismo y elegí Quitar el bloqueo. Por ahora el PIN es 1234 en todos los equipos.",
+   "en": {
+    "titulo": "How do I lock a channel with a PIN?",
+    "texto": "Right-click the channel (or hold Enter) and choose Lock with PIN. Zapping skips it and you need the PIN to watch it. To unlock it, do the same and choose Remove the PIN lock. For now the PIN is 1234 on every device."
+   }
+  },
+  {
+   "titulo": "¿Cómo uso el teclado y el mouse?",
+   "texto": "Flechas arriba y abajo: cambiar de canal.\nFlecha derecha: volver al canal anterior.\nEnter o un clic: abrir el menú.\nEnter apretado o clic derecho: opciones del canal.\nRueda del mouse: volumen. M: silenciar.\nF11 o doble clic: pantalla completa.\nCtrl + M: ventana mini, siempre encima.\nCtrl + F: buscar un programa.\nEsc: cerrar lo que esté abierto. Dos veces seguidas, salir.",
+   "en": {
+    "titulo": "How do I use the keyboard and the mouse?",
+    "texto": "Up and down arrows: change channel.\nRight arrow: go back to the previous channel.\nEnter or a click: open the menu.\nHold Enter or right-click: channel options.\nMouse wheel: volume. M: mute.\nF11 or double click: full screen.\nCtrl + M: mini window, always on top.\nCtrl + F: search for a program.\nEsc: close whatever is open. Twice in a row, exit."
+   }
+  },
+  {
+   "titulo": "¿Cómo hago para que se apague sola?",
+   "texto": "Hay dos formas, las dos en Ajustes, Apagar solo.\n\nApagado programado: elegís una hora. Sirve para dormirte mirando. Vale por esa noche, o podés repetirlo todos los días.\nApagado automático: se cierra si nadie usa la app durante el tiempo que elijas.\n\nLas dos avisan antes. Podés elegir que además se suspenda la PC.",
+   "en": {
+    "titulo": "How do I make it turn off by itself?",
+    "texto": "There are two ways, both in Settings, Turn off by itself.\n\nScheduled turn-off: you choose a time. Good for falling asleep watching. It works for that night only, or you can repeat it every day.\nAuto close: it closes if nobody uses the app for as long as you choose.\n\nBoth warn you first. You can also have the PC go to sleep."
+   }
+  },
+  {
+   "titulo": "¿Por qué algunos canales no tienen programación?",
+   "texto": "La guía sale de lo que publica cada canal, y muchos canales chicos no publican la suya. Los horarios también pueden correrse unos minutos.",
+   "en": {
+    "titulo": "Why do some channels have no program guide?",
+    "texto": "The guide comes from what each channel publishes, and many small channels don't publish theirs. Times may also shift by a few minutes."
+   }
+  },
+  {
+   "titulo": "¿Qué hago si un canal anda mal?",
+   "texto": "Hacé clic derecho sobre el canal (o dejá apretado Enter) y elegí Informar un problema. A Guille le llega un aviso con el canal y lo que pasó.",
+   "en": {
+    "titulo": "What do I do if a channel doesn't work well?",
+    "texto": "Right-click the channel (or hold Enter) and choose Report a problem. Guille gets a message with the channel and what happened."
+   }
+  },
+  {
+   "titulo": "¿Cómo paso mis favoritos a una tele?",
+   "texto": "En esta PC: Ajustes, Copiar a otra tele, Crear un código. En la otra: el mismo lugar, Escribir un código. Vale por 24 horas.",
+   "en": {
+    "titulo": "How do I copy my favorites to a TV?",
+    "texto": "On this PC: Settings, Copy to another TV, Create a code. On the other one: same place, Enter a code. It is valid for 24 hours."
+   }
+  },
+  {
+   "titulo": "¿Cómo agrando la letra?",
+   "texto": "Ajustes, Pantalla e idioma, Tamaño de la letra, Grande. Se vuelve desde el mismo lugar.",
+   "en": {
+    "titulo": "How do I make the text bigger?",
+    "texto": "Settings, Screen and language, Text size, Large. You can go back from the same place."
+   }
+  },
+  {
+   "titulo": "¿Cómo actualizo la app?",
+   "texto": "Cuando hay una versión nueva, la app te avisa al abrirla. Si elegís Continuar no pasa nada: queda un puntito en Ajustes y la instalás cuando quieras desde Ajustes, La app, Buscar actualizaciones.",
+   "en": {
+    "titulo": "How do I update the app?",
+    "texto": "When there is a new version, the app tells you when you open it. If you choose Continue, nothing happens: a dot stays on Settings and you can install it whenever you want from Settings, The app, Check for updates."
+   }
+  }
+ ]
+}

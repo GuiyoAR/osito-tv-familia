@@ -1,5 +1,5 @@
 {
- "v": 2,
+ "v": 3,
  "textos": [
   {
    "titulo": "¿Qué hace la app cuando un canal se corta?",
@@ -19,10 +19,10 @@
   },
   {
    "titulo": "¿Por qué desapareció un canal?",
-   "texto": "Si un canal pasa 10 días seguidos sin señal, la app lo esconde. Sigue revisándolo todos los días y, cuando vuelve, aparece solo. Para ver cuáles son: Ajustes, Ocultos por falta de señal.",
+   "texto": "Si un canal pasa 10 días seguidos sin señal, la app lo esconde. Sigue revisándolo todos los días y, cuando vuelve, aparece solo. Para ver cuáles son: Ajustes, Canales, Ocultos por falta de señal.",
    "en": {
     "titulo": "Why did a channel disappear?",
-    "texto": "If a channel has no signal for 10 days in a row, the app hides it. It keeps checking it every day and, when it comes back, it reappears on its own. To see which ones: Settings, Hidden for lack of signal."
+    "texto": "If a channel has no signal for 10 days in a row, the app hides it. It keeps checking it every day and, when it comes back, it reappears on its own. To see which ones: Settings, Channels, Hidden for lack of signal."
    }
   },
   {
@@ -67,10 +67,10 @@
   },
   {
    "titulo": "¿Cómo hago para que se apague sola?",
-   "texto": "Hay dos formas, las dos en Ajustes.\n\nApagado programado: elegís una hora. Sirve para dormirte mirando la tele. Vale por esa noche, o podés repetirlo todos los días.\nApagado automático: se cierra si nadie toca el control durante el tiempo que elijas.\n\nLas dos avisan antes. Para que además se apague el equipo, Android pide un permiso por única vez.",
+   "texto": "Hay dos formas, las dos en Ajustes, Apagar solo.\n\nApagado programado: elegís una hora. Sirve para dormirte mirando la tele. Vale por esa noche, o podés repetirlo todos los días.\nApagado automático: se cierra si nadie toca el control durante el tiempo que elijas.\n\nLas dos avisan antes. Para que además se apague el equipo, Android pide un permiso por única vez.",
    "en": {
     "titulo": "How do I make it turn off by itself?",
-    "texto": "There are two ways, both in Settings.\n\nScheduled turn-off: you choose a time. Good for falling asleep watching TV. It works for that night only, or you can repeat it every day.\nAuto close: it closes if nobody touches the remote for as long as you choose.\n\nBoth warn you first. To turn off the device too, Android asks for a permission, just once."
+    "texto": "There are two ways, both in Settings, Turn off by itself.\n\nScheduled turn-off: you choose a time. Good for falling asleep watching TV. It works for that night only, or you can repeat it every day.\nAuto close: it closes if nobody touches the remote for as long as you choose.\n\nBoth warn you first. To turn off the device too, Android asks for a permission, just once."
    }
   },
   {
@@ -91,26 +91,26 @@
   },
   {
    "titulo": "¿Cómo paso mis favoritos a otra tele?",
-   "texto": "En esta tele: Ajustes, Copiar a otro equipo, Crear un código. En la otra: el mismo lugar, Escribir un código. Vale por 24 horas.",
+   "texto": "En esta tele: Ajustes, Copiar a otra tele, Crear un código. En la otra: el mismo lugar, Escribir un código. Vale por 24 horas.",
    "en": {
     "titulo": "How do I copy my favorites to another TV?",
-    "texto": "On this TV: Settings, Copy to another device, Create a code. On the other one: same place, Enter a code. It is valid for 24 hours."
+    "texto": "On this TV: Settings, Copy to another TV, Create a code. On the other one: same place, Enter a code. It is valid for 24 hours."
    }
   },
   {
    "titulo": "¿Cómo agrando la letra?",
-   "texto": "Ajustes, Tamaño de la letra, Grande. Se vuelve desde el mismo lugar.",
+   "texto": "Ajustes, Pantalla e idioma, Tamaño de la letra, Grande. Se vuelve desde el mismo lugar.",
    "en": {
     "titulo": "How do I make the text bigger?",
-    "texto": "Settings, Text size, Large. You can go back from the same place."
+    "texto": "Settings, Screen and language, Text size, Large. You can go back from the same place."
    }
   },
   {
    "titulo": "¿Cómo actualizo la app?",
-   "texto": "Cuando hay una versión nueva, la app te avisa al abrirla. Si elegís Continuar no pasa nada: queda un puntito en Ajustes y la instalás cuando quieras desde Buscar actualizaciones.",
+   "texto": "Cuando hay una versión nueva, la app te avisa al abrirla. Si elegís Continuar no pasa nada: queda un puntito en Ajustes y la instalás cuando quieras desde Ajustes, La app, Buscar actualizaciones.",
    "en": {
     "titulo": "How do I update the app?",
-    "texto": "When there is a new version, the app tells you when you open it. If you choose Continue, nothing happens: a dot stays on Settings and you can install it whenever you want from Check for updates."
+    "texto": "When there is a new version, the app tells you when you open it. If you choose Continue, nothing happens: a dot stays on Settings and you can install it whenever you want from Settings, The app, Check for updates."
    }
   }
  ]
