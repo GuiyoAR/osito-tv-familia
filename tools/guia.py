@@ -143,6 +143,109 @@ def leer(fuente, canales, desde, hasta, guia, calidad):
     return n
 
 
+# --- Canales Pluto -------------------------------------------------------------------------------------------
+# Van aparte, por el código de cada señal: primero Pluto directo y, para lo que falte, i.mjh.nz (todos los países).
+PLUTO_API = "https://api.pluto.tv/v2/channels/{}?start={}&stop={}"
+PLUTO_XML = "https://i.mjh.nz/PlutoTV/all.xml.gz"
+PLUTO_FALLAS = 4  # tantas seguidas y no se insiste: Pluto no responde y sigue el respaldo
+SIN_DATOS = "no info available"  # así marca Pluto los bloques de relleno, que llevan el nombre del canal
+
+
+def programa(a, z, titulo, genero, sinopsis):
+    sin = re.sub(r"\s+", " ", sinopsis or "").strip()
+    if len(sin) > SINOPSIS:
+        sin = sin[:SINOPSIS - 1].rsplit(" ", 1)[0] + "…"
+    return [a, z, (titulo or "").strip(), (genero or "").strip(), sin]
+
+
+def codigos_pluto(canales):
+    """{id nuestro: códigos de Pluto}, en el orden de las señales: el primero es el que abre la app."""
+    r = {}
+    for c in canales:
+        hs = [m.group(1) for m in (re.search(r"plu-([0-9a-f]{24})", s["u"]) for s in c.get("s", [])) if m]
+        if hs and c["id"] not in SIN_GUIA:
+            r[c["id"]] = hs
+    return r
+
+
+def pluto_directo(codigos, desde, hasta):
+    """{código: programas} desde la dirección de Pluto. Si falla varias veces seguidas, devuelve lo que haya."""
+    iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(t))
+    seg = lambda t: int(datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp())
+    r, seguidas = {}, 0
+    for h in codigos:
+        try:
+            pedido = urllib.request.Request(PLUTO_API.format(h, iso(desde), iso(hasta)), headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(pedido, timeout=15) as resp:
+                datos = json.load(resp)
+            lista = []
+            for t in datos.get("timelines") or []:
+                e = t.get("episode") or {}
+                if SIN_DATOS in ((e.get("genre") or "").lower(), (e.get("description") or "").strip().lower()):
+                    continue
+                p = programa(seg(t["start"]), seg(t["stop"]), t.get("title"), e.get("genre"), e.get("description"))
+                if p[2] and p[1] > p[0] and p[1] > desde and p[0] < hasta:
+                    lista.append(p)
+            r[h] = lista
+            seguidas = 0
+        except Exception as e:
+            seguidas += 1
+            print(f"  Pluto directo, {h}: no se pudo leer ({e})", flush=True)
+            if seguidas >= PLUTO_FALLAS:
+                print("  Pluto directo no responde: sigue el respaldo", flush=True)
+                break
+    return r
+
+
+def pluto_respaldo(codigos, desde, hasta):
+    """{código: programas} desde i.mjh.nz. Solo por código exacto, así no se mezclan versiones de otros países."""
+    r, buscados = {}, set(codigos)
+    lector = ET.iterparse(abrir(PLUTO_XML), events=("start", "end"))
+    _, raiz = next(lector)
+    for ev, el in lector:
+        if ev != "end" or el.tag not in ("channel", "programme"):
+            continue
+        h = el.get("channel", "")
+        if el.tag == "programme" and h in buscados:
+            try:
+                a, z = hora(el.get("start")), hora(el.get("stop"))
+            except ValueError:
+                a = z = 0
+            p = programa(a, z, el.findtext("title"), el.findtext("category"), el.findtext("desc"))
+            relleno = SIN_DATOS in (p[3].lower(), p[4].lower())
+            if p[2] and not relleno and z > a and z > desde and a < hasta:
+                r.setdefault(h, {})[a] = p  # el mismo canal se repite en varios países
+        raiz.clear()
+    return {h: list(d.values()) for h, d in r.items()}
+
+
+def leer_pluto(canales, desde, hasta):
+    """{id nuestro: programas} de los canales Pluto, sin rellenos ni horarios encimados."""
+    porcanal = codigos_pluto(canales)
+    codigos = [h for hs in porcanal.values() for h in hs]
+    fuentes = []
+    for nombre, leer_fuente in (("Pluto directo", pluto_directo), ("Pluto por i.mjh.nz", pluto_respaldo)):
+        try:
+            datos = leer_fuente(codigos, desde, hasta)
+        except Exception as e:
+            print(f"{nombre}: no se pudo leer ({e})", flush=True)
+            datos = {}
+        print(f"{nombre}: {sum(1 for v in datos.values() if v)} de {len(codigos)} señales", flush=True)
+        fuentes.append(datos)
+    r = {}
+    for cid, hs in porcanal.items():
+        # una sola señal por canal, la primera que tenga datos: dos señales pueden dar programas distintos
+        h = next((h for h in hs if any(d.get(h) for d in fuentes)), None)
+        lista = []
+        for d in fuentes:
+            for p in sorted(d.get(h, [])):
+                if all(p[1] <= q[0] or p[0] >= q[1] for q in lista):
+                    lista.append(p)
+        if lista:
+            r[cid] = sorted(lista)
+    return r
+
+
 def main():
     canales_json, salida = sys.argv[1], sys.argv[2]
     fuentes = sys.argv[3:] or FUENTES
@@ -165,12 +268,15 @@ def main():
             if p[0] not in vistos:
                 vistos.add(p[0]); lista.append(p)
         final[cid] = lista
+    pluto = leer_pluto(canales, desde, hasta)
+    final.update(pluto)  # si las dos fuentes de Pluto fallan, queda lo que haya de las otras
     if len(final) < 10:
         sys.exit(f"Guía con solo {len(final)} canales: no se guarda, queda la anterior")
     datos = {"v": 1, "generado": ahora, "desde": desde, "hasta": hasta, "canales": final}
     json.dump(datos, open(salida, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     total = sum(len(v) for v in final.values())
     print(f"Listo: {len(final)} de {len(canales)} canales con guía, {total} programas")
+    print(f"  Pluto: {len(pluto)} de {len(codigos_pluto(canales))}")
     for cat in ("TV abierta", "Noticias", "Películas", "Series"):
         ids = [c["id"] for c in canales if cat in c["c"]]
         print(f"  {cat}: {sum(i in final for i in ids)} de {len(ids)}")
